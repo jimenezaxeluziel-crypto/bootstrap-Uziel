@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="author" content="Jimenez Avalos Axel" />
+    <meta name="generator" content="Astro v5.13.2" />
+    <title>Mi proyecto: Breath of the Wild</title>
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/carousel/"
+    />
+    <script src="../assets/js/color-modes.js"></script>
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <meta name="theme-color" content="#712cf9" />
+    <link href="carousel.css" rel="stylesheet" />
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: #0000001a;
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow: inset 0 0.5em 1.5em #0000001a,
+          inset 0 0.125em 0.5em #00000026;
+      }
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+      .bd-mode-toggle .bi {
+        width: 1em;
+        height: 1em;
+      }
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        ></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path
+          d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"
+        ></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path
+          d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+        ></path>
+        <path
+          d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+        ></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path
+          d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+        ></path>
+      </symbol>
+    </svg>
+    <!-- Botón Flotante-->
+    <div
+      class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
+    >
+      <button
+        class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme"
+        type="button"
+        aria-expanded="false"
+        data-bs-toggle="dropdown"
+        aria-label="Toggle theme (auto)"
+      >
+        <svg class="bi my-1 theme-icon-active" aria-hidden="true">
+          <use href="#circle-half"></use>
+        </svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul
+        class="dropdown-menu dropdown-menu-end shadow"
+        aria-labelledby="bd-theme-text"
+      >
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="light"
+            aria-pressed="false"
+          >
+            <svg class="bi me-2 opacity-50" aria-hidden="true">
+              <use href="#sun-fill"></use>
+            </svg>
+            Claro
+            <svg class="bi ms-auto d-none" aria-hidden="true">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="dark"
+            aria-pressed="false"
+          >
+            <svg class="bi me-2 opacity-50" aria-hidden="true">
+              <use href="#moon-stars-fill"></use>
+            </svg>
+            Oscuro
+            <svg class="bi ms-auto d-none" aria-hidden="true">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center active"
+            data-bs-theme-value="auto"
+            aria-pressed="true"
+          >
+            <svg class="bi me-2 opacity-50" aria-hidden="true">
+              <use href="#circle-half"></use>
+            </svg>
+            Auto
+            <svg class="bi ms-auto d-none" aria-hidden="true">
+              <use href="#check2"></use>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+    <header data-bs-theme="dark">
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Carrusel</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >Inicio</a
+                >
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Buscar"
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-success" type="submit">
+                Buscar
+              </button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#myCarousel"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#myCarousel"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#myCarousel"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              aria-hidden="true"
+              class="bd-placeholder-img"
+              height="100%"
+              preserveAspectRatio="xMidYMid slice"
+              width="100%"
+              src="../assets/img/wallpaper1.jpg"
+              fill="var(--bs-secondary-color)"
+            />
+            <div class="container">
+              <div class="carousel-caption text-start">
+                <h1>Hollow knight</h1>
+                <p class="opacity-75">juego de aventura.</p>
+                <p>
+                  <a
+                    href="https://www.hollowknight.com/"
+                    class="btn btn-lg btn-primary"
+                    target="_blank"
+                    >Sitio oficial</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+             src="../assets/img/wallpaper2.jpg"
+              class="d-block w-100 img-fluid"
+              alt="Hollow knight"
+              style="object-fit: cover; height: 100vh"
+            />
+            <div class="container">
+              <div class="carousel-caption">
+                <h1 class="text-warning">Una experiencia única.</h1>
+                <p class="text-warning">
+                  Un juego de mundo abierto que redefine la aventura y la
+                  exploración.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+              src="../assets/img/wallpaper3.jpg"
+              class="d-block w-100 img-fluid"
+              alt="Hollow knight"
+              style="object-fit: cover; height: 100vh"
+            />
+            <div class="container">
+              <div class="carousel-caption text-end">
+                <h1 class="text-danger">Juego del año 2017</h1>
+                <p class="text-danger">
+                  Un caballero que explora el vasto reino en ruinas de Hallownest para descubrir sus secretos y enfrentarse a una misteriosa infección
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#myCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#myCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <!-- Marketing messaging and featurettes
+  ================================================== -->
+      <!-- Wrap the rest of the page in another container to center all the content. -->
+      <div class="container marketing">
+        <!-- Dos columnas para personajes principales -->
+        <div class="row">
+          <!-- Link-->
+          <div class="col-lg-6 text-center">
+            <img
+              src="../assets/img/Link.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Caballerito</h2>
+            <p>
+              Héroe del juego hollow knight, valiente y decidido, siempre listo para
+              enfrentarse a cualquier desafío que se le presente.
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Caballero"
+                target="_blank"
+                >Ver más &raquo;</a
+              >
+            </p>
+          </div>
+          <!--Hornet-->
+          <div class="col-lg-6 text-center">
+            <img
+              src="../assets/img/Hornet.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Hornet</h2>
+            <p>
+              personaje central de Hollow Knight, un PNJ arácnido que actúa como protectora de Hallownest
+               y una enemiga formidable, pero que también puede ayudar al Caballero.
+                Es la protagonista de la secuela, Hollow Knight: Silksong.
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Hornet"
+                target="_blank"
+                >Ver más &raquo;</a
+              >
+            </p>
+          </div>
+        </div>
+        <!-- Cuatro columnas para personales secundarios -->
+        <div class="row">
+          <!--cornifer-->
+          <div class="col-lg-3 text-center">
+            <img
+              src="../assets/img/Cornifer.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Cornifer</h2>
+            <p>
+             Cornifer es el cartógrafo del juego Hollow Knight y su principal función es venderle al
+              jugador mapas de las distintas zonas del reino de Hallownest. Para encontrarlo, el jugador debe buscarlo en cada área principal,
+              a menudo escuchando su tarareo característico o viendo papeles tirados en el suelo
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Cornifer"
+                target="_blank"
+                >Ver más &raquo;</a
+              >
+            </p>
+          </div>
+          <!--iselda-->
+          <div class="col-lg-3 text-center">
+            <img
+              src="../assets/img/Iselda.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Iselda</h2>
+            <p>
+             La esposa de Cornifer, Iselda, regenta una tienda en Bocasucia donde vende mapas y 
+             objetos cartográficos, y también puede venderte el bolígrafo para la pluma del jugador 
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Iselda"
+                >Ver más &raquo;</a
+              >
+            </p>
+          </div>
+          <!--Vasija pura-->
+          <div class="col-lg-3 text-center">
+            <img
+              src="../assets/img/Vasija pura.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Vasija pura</h2>
+            <p>
+             La Vasija Pura es un Jefe opcional de Hollow Knight que apareció con el DLC Buscador de Dioses.
+              Es la versión principal u original del Hollow Knight, la no afectada por la Infección.
+              Penúltimo jefe del 5to panteón y jefe final del 4to panteón del Caballero.
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Vasija_Pura"
+                target="_blank"
+                >View details &raquo;</a
+              >
+            </p>
+          </div>
+          <!--hollow knigth-->
+          <div class="col-lg-3 text-center">
+            <img
+              src="../assets/img/Hollow knight.webp"
+              alt="Link"
+              width="140"
+              height="140"
+              class="rounded-circle"
+            />
+            <h2 class="fw-normal">Hollow knight</h2>
+            <p>
+             es el jefe final del juego, cuya lucha se divide en cuatro
+              fases con ataques variados como el triple corte, la picada en picado y el daño por deterioro.
+              Este es la version de la Vasija pura pero con la infección
+            </p>
+            <p>
+              <a
+                class="btn btn-secondary"
+                href="https://hollowknight.fandom.com/es/wiki/Hollow_Knight"
+                target="_blank"
+                >Ver más &raquo;</a
+              >
+            </p>
+          </div>
+
+   <div class="container marketing">
+  <div class="row">
+    <!-- Las 3 soñadoras -->
+    <div class="col-lg-6 text-center">
+      <img
+        src="../assets/img/soñadoras.webp"
+        alt="Las 3 soñadoras"
+        width="140"
+        height="140"
+        class="rounded-circle"
+      />
+      <h2 class="fw-normal">Las Soñadoras</h2>
+      <p>
+        Las "Tres Soñadoras" son, en el videojuego <em>Hollow Knight</em>,
+        los tres seres llamados <strong>Monomon la Maestra</strong>,
+        <strong>Lurien el Vigilante</strong> y <strong>Herrah la Bestia</strong>,
+        quienes se encuentran en un sueño eterno para sellar al Caballero Hueco
+        y evitar que la infección se propague en el mundo de Hallownest.
+      </p>
+      <p>
+        <a
+          class="btn btn-secondary"
+          href="https://hollowknight.fandom.com/wiki/Dreamers"
+          target="_blank"
+          >Ver más &raquo;</a
+        >
+      </p>
+    </div>
+
+    <!-- El Destello -->
+    <div class="col-lg-6 text-center">
+      <img
+        src="../assets/img/destello.webp"
+        alt="El Destello"
+        width="140"
+        height="140"
+        class="rounded-circle"
+      />
+      <h2 class="fw-normal">El Destello</h2>
+      <p>
+        El <strong>Destello</strong> es el jefe final verdadero y secreto de
+        <em>Hollow Knight</em>, un ser de luz que se opone al Vacío. Para
+        enfrentarse a él, es necesario usar el Aguijón Onírico sobre el Hollow
+        Knight tras derrotarlo y contar con el amuleto
+        <strong>Corazón del Vacío</strong>.
+      </p>
+      <p>
+        <a
+          class="btn btn-secondary"
+          href="https://hollowknight.fandom.com/es/wiki/Destello"
+          target="_blank"
+          >Ver más &raquo;</a
+             >
+        </p>
+          </div>
+        </div>
+        <!-- /.row -->
+        <!-- START THE FEATURETTES -->
+        <hr class="featurette-divider" />
+        <div class="row featurette">
+          <div class="col-md-5">
+            <h2 class="featurette-heading fw-normal lh-1">
+              Mira el trailer.
+              <span class="text-body-secondary">Ahora</span>
+            </h2>
+            <p class="lead">
+              Hollow Knight es un juego de acción y aventura en 2D del género metroidvania, 
+              conocido por su desafiante jugabilidad, exploración de un vasto mundo subterráneo
+               interconectado y atmósfera oscura. Se caracteriza por su combate, plataformas, y por
+                exigir que los jugadores exploren y obtengan nuevas habilidades para progresar. 
+            </p>
+          </div>
+          <div class="col-md-7">
+            <iframe
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              width="600"
+              height="350"
+           src="https://www.youtube.com/embed/UAO2urG23S4?si=KD8DouwvUs99hbdc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <hr class="featurette-divider" />
+        <div class="row featurette">
+          <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading fw-normal lh-1">
+              Breve reseña
+              <span class="text-body-secondary">del autor.</span>
+            </h2>
+            <p class="lead">
+              ollow Knight es un videojuego perteneciente al género metroidvania. El videojuego fue
+               inicialmente lanzado para Microsoft Windows en febrero de 2017, y más tarde para macOS y
+                Linux en abril de 2017.​ La adaptación para Nintendo Switch fue lanzada el 12 de junio
+                 de 2018..
+            </p>
+          </div>
+          <div class="col-md-5 order-md-1">
+            <img
+              src="../assets/img/portada.webp"
+              class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+            />
+          </div>
+        </div>
+        <hr class="featurette-divider" />
+
+        <!-- /END THE FEATURETTES -->
+      </div>
+      <!-- /.container -->
+      <!-- FOOTER -->
+      <footer class="container">
+        <p class="float-end"><a href="#">Ir a inicio</a></p>
+        <p>&copy; 2017–2025 Jimenez Avalos Axel. &middot;</p>
+      </footer>
+    </main>
+    <script
+      src="../assets/dist/js/bootstrap.bundle.min.js"
+      class="astro-vvvwv3sm"
+    ></script>
+  </body>
+</html>
